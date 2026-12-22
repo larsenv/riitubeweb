@@ -4,7 +4,7 @@ test('has title', async ({ page }) => {
   await page.goto('/');
 
   // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/RiiTube - YouTube on Wii/);
+  await expect(page).toHaveTitle(/RiiTube - Watch YouTube on your Wii/);
 });
 
 test('has logo and main description', async ({ page }) => {
@@ -15,7 +15,7 @@ test('has logo and main description', async ({ page }) => {
   await expect(logo).toBeVisible();
 
   // Check for the main description text
-  await expect(page.locator('body')).toContainText('A way to watch YouTube on your Wii');
+  await expect(page.locator('body')).toContainText('RiiTube: Watch YouTube on your Wii');
 });
 
 test('has discord widget', async ({ page }) => {
