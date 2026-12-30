@@ -27,7 +27,30 @@ const MIME = {
   '.webmanifest': 'application/manifest+json',
 };
 
-const BLOCKED_PREFIXES = ['node_modules', 'tests', 'scripts', 'test-results', 'playwright-report', '.git'];
+const BLOCKED_PREFIXES = [
+  'node_modules',
+  'tests',
+  'scripts',
+  'test-results',
+  'playwright-report',
+  '.git',
+  'package.json',
+  'package-lock.json',
+  'gemfile',
+  'gemfile.lock',
+  'playwright.config.ts',
+  '_config.yml',
+  'vendor',
+];
+
+function isBlockedRelativePath(relPath) {
+  if (!relPath || relPath === '.') return false;
+  const segments = relPath.split(/[\\/]/).filter(Boolean);
+  if (segments.length === 0) return false;
+  const first = segments[0].toLowerCase();
+  if (BLOCKED_PREFIXES.includes(first)) return true;
+  return segments.some((seg) => seg.startsWith('.'));
+}
 
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -53,15 +76,14 @@ const server = http.createServer((req, res) => {
   }
 
   const rel = decoded.replace(/^\/+/, '');
-  const firstSegment = rel.split(/[\\/]/)[0];
-  if (BLOCKED_PREFIXES.includes(firstSegment) || firstSegment.startsWith('.')) {
+  let filePath = path.resolve(ROOT, rel);
+  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
     res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
     res.end('Forbidden');
     return;
   }
 
-  let filePath = path.resolve(ROOT, rel);
-  if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
+  if (isBlockedRelativePath(path.relative(ROOT, filePath))) {
     res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
     res.end('Forbidden');
     return;
@@ -76,11 +98,21 @@ const server = http.createServer((req, res) => {
         res.end('Forbidden');
         return;
       }
+      if (isBlockedRelativePath(path.relative(realRoot, realFile))) {
+        res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
+        res.end('Forbidden');
+        return;
+      }
       if (fs.statSync(realFile).isDirectory()) {
         const indexPath = path.join(realFile, 'index.html');
         if (fs.existsSync(indexPath)) {
           realFile = fs.realpathSync(indexPath);
           if (!realFile.startsWith(realRoot + path.sep)) {
+            res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
+            res.end('Forbidden');
+            return;
+          }
+          if (isBlockedRelativePath(path.relative(realRoot, realFile))) {
             res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
             res.end('Forbidden');
             return;

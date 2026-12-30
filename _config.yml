@@ -1,4 +1,4 @@
-url: "https://riitube.net/"
+url: "https://riitube.net"
 plugins:
   - jekyll-sitemap
 exclude:
