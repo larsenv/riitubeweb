@@ -25,11 +25,11 @@
 	<meta property="og:site_name" content="RiiTube">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://riitube.net/">
-    <meta property="twitter:title" content="RiiTube - Watch YouTube on your Wii">
-    <meta property="twitter:description" content="Stream YouTube videos on your Wii with WiiMC.">
-    <meta property="twitter:image" content="https://riitube.net/image/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://riitube.net/">
+    <meta name="twitter:title" content="RiiTube - Watch YouTube on your Wii">
+    <meta name="twitter:description" content="Stream YouTube videos on your Wii with WiiMC.">
+    <meta name="twitter:image" content="https://riitube.net/image/logo.png">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -43,9 +43,9 @@
     </script>
 
     <!-- Materialize CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@2.3.3/dist/css/materialize.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@materializecss/materialize@2.3.3/dist/css/materialize.min.css" integrity="sha384-LsoO5h1gRpqwGOHXBKeshxbf0jxlJ0FI9VBL6+/I0dXqWJcoKd6BhMAiWRVBNHG9" crossorigin="anonymous">
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha384-EXatlQyrOJgDaM9/a74ArMzy7/2bTMSrZj8ID1IPeVmc3GncfCugefCFWSLj8JL/" crossorigin="anonymous">
 
     <style type="text/css">
     * {
@@ -81,11 +81,8 @@
         -webkit-filter: drop-shadow(0 0 10px #0080ff);
         filter: drop-shadow(0 0 10px #0080ff);
         max-width: 350px;
+        height: auto;
         margin-bottom: 2.5rem;
-    }
-
-    .white-text {
-        /* General white-text shadow removed */
     }
 
     #header-banner h1 {
@@ -137,7 +134,35 @@
         margin-bottom: 2rem;
     }
 
-    /* Materialize 2 dropped the 1.x colour palette: keep links readable on the dark cards. */
+    /* Materialize 2 dropped the 1.x colour palette: keep text and links readable on the dark cards. */
+    .white-text {
+        color: #fff;
+    }
+
+    .grey-text.text-lighten-1 {
+        color: #bdbdbd;
+    }
+
+    .grey-text.text-lighten-2 {
+        color: #e0e0e0;
+    }
+
+    .blue-text.text-lighten-2 {
+        color: #64b5f6;
+    }
+
+    .green-text.text-accent-3 {
+        color: #00e676;
+    }
+
+    .orange-text.text-accent-2 {
+        color: #ffab40;
+    }
+
+    .yellow-text.text-accent-4 {
+        color: #ffd600;
+    }
+
     a.blue-text.text-lighten-3 {
         color: #90caf9;
     }
@@ -187,7 +212,7 @@
 <body>
     <header id="header-banner">
         <div class="container">
-            <img class="logo responsive-img" src="./image/logo.png" alt="RiiTube - Watch YouTube on your Wii" />
+            <img class="logo responsive-img" src="./image/logo.png" alt="RiiTube - Watch YouTube on your Wii" width="542" height="173" />
             <h1 class="white-text" style="font-weight: 800; font-size: 2.5rem; margin-top: 0;">RiiTube: Watch YouTube on your Wii</h1>
         </div>
     </header>
@@ -235,7 +260,7 @@
             <div class="col s12">
                 <div class="card z-depth-2">
                     <div class="card-content white-text">
-                        <h2 class="card-title blue-text text-lighten-2" style="font-size: 1.5rem;"><i class="fa-solid fa-house" style="margin-right: 10px;"></i> Welcome</h2>
+                        <h2 class="card-title blue-text text-lighten-2" style="font-size: 1.5rem;"><i class="fa-solid fa-house" style="margin-right: 10px;" aria-hidden="true"></i> Welcome</h2>
                         <p class="light" style="font-size: 1.2rem; line-height: 2rem;">
                             RiiTube allows you to watch YouTube videos on your Wii using WiiMC, a homebrew app that functions as a media player.
                         </p>
@@ -247,9 +272,9 @@
             <div class="col s12 l6">
                 <div class="card z-depth-2" style="min-height: 380px;">
                     <div class="card-content white-text">
-                        <h2 class="card-title green-text text-accent-3" style="font-size: 1.5rem;"><i class="fa-solid fa-download" style="margin-right: 10px;"></i> How to Install</h2>
+                        <h2 class="card-title green-text text-accent-3" style="font-size: 1.5rem;"><i class="fa-solid fa-download" style="margin-right: 10px;" aria-hidden="true"></i> How to Install</h2>
                         <ol class="light grey-text text-lighten-2" style="padding-left: 20px; line-height: 1.8rem;">
-                            <li>Make sure your console is modded and has the Homebrew Channel. Visit <a href="http://wii.hacks.guide/" class="blue-text text-lighten-3">wii.hacks.guide</a> for tutorials.</li>
+                            <li>Make sure your console is modded and has the Homebrew Channel. Visit <a href="https://wii.hacks.guide/" class="blue-text text-lighten-3">wii.hacks.guide</a> for tutorials.</li>
                             <li>Download <a href="https://github.com/Passha64/WiiMCPlus/releases/latest" class="blue-text text-lighten-3">WiiMC+</a> (the <code>WiiMCPlus</code> zip, not the Channel Installer), our highly recommended version of WiiMC.</li>
                             <li>Copy its <code>apps</code> folder to the root of your SD card or USB drive.</li>
                             <li>Launch WiiMC+ from the Homebrew Channel.</li>
@@ -263,7 +288,7 @@
             <div class="col s12 l6">
                 <div class="card z-depth-2" style="min-height: 380px;">
                     <div class="card-content white-text">
-                        <h2 class="card-title orange-text text-accent-2" style="font-size: 1.5rem;"><i class="fa-solid fa-list-check" style="margin-right: 10px;"></i> Features</h2>
+                        <h2 class="card-title orange-text text-accent-2" style="font-size: 1.5rem;"><i class="fa-solid fa-list-check" style="margin-right: 10px;" aria-hidden="true"></i> Features</h2>
                         <ul class="light grey-text text-lighten-2" style="line-height: 2rem;">
                             <li>Supports YouTube, Dailymotion, and Vimeo</li>
                             <li>Video thumbnails for easy browsing</li>
@@ -279,13 +304,13 @@
             <div class="col s12">
                 <div class="card z-depth-2 center-align">
                     <div class="card-content white-text">
-                        <h2 class="card-title blue-text text-lighten-2" style="font-size: 1.5rem;"><i class="fa-brands fa-discord" style="margin-right: 10px;"></i> Community Support</h2>
+                        <h2 class="card-title blue-text text-lighten-2" style="font-size: 1.5rem;"><i class="fa-brands fa-discord" style="margin-right: 10px;" aria-hidden="true"></i> Community Support</h2>
                         <p class="light grey-text text-lighten-2" style="margin-bottom: 2rem; font-size: 1.1rem;">
                             Join our Discord server to chat with other users, get help, or stay updated on the latest news.
                         </p>
                         
                         <div class="community-card z-depth-1 left-align">
-                            <h3 class="white-text" style="font-size: 1.3rem; margin-top: 0;"><i class="fa-solid fa-envelope-open-text blue-text text-lighten-2" style="margin-right: 10px;"></i> Get in Touch</h3>
+                            <h3 class="white-text" style="font-size: 1.3rem; margin-top: 0;"><i class="fa-solid fa-envelope-open-text blue-text text-lighten-2" style="margin-right: 10px;" aria-hidden="true"></i> Get in Touch</h3>
                             <p class="grey-text text-lighten-1">
                                 Have questions, feedback, or need technical assistance? Reach out to our team.
                             </p>
@@ -295,7 +320,7 @@
                         </div>
 
                         <div class="discord-container">
-                            <iframe src="https://discord.com/widget?id=1458115476025639018&theme=dark" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="RiiTube Discord Widget"></iframe>
+                            <iframe src="https://discord.com/widget?id=1458115476025639018&amp;theme=dark" style="border: 0; background: transparent;" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" title="RiiTube Discord Widget" loading="lazy"></iframe>
                         </div>
                     </div>
                 </div>
@@ -305,7 +330,7 @@
             <div class="col s12">
                 <div class="card z-depth-2">
                     <div class="card-content white-text">
-                        <h2 class="card-title yellow-text text-accent-4" style="font-size: 1.5rem;"><i class="fa-solid fa-circle-question" style="margin-right: 10px;"></i> FAQ</h2>
+                        <h2 class="card-title yellow-text text-accent-4" style="font-size: 1.5rem;"><i class="fa-solid fa-circle-question" style="margin-right: 10px;" aria-hidden="true"></i> FAQ</h2>
                         
                         <div class="faq-item">
                             <h3 class="blue-text text-lighten-2" style="font-size: 1.3rem; font-weight: 600; margin-top: 0;">RiiTube does not work, I am getting an error on WiiMC</h3>
@@ -339,6 +364,6 @@
     </footer>
 
     <!-- Materialize JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@2.3.3/dist/js/materialize.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@materializecss/materialize@2.3.3/dist/js/materialize.min.js" integrity="sha384-anRYl3T8dVyoXaqhjg3UFtZ3HgPeL/LrNzBalHuDXA26K/wTEYNz/zrDPgGQrlGP" crossorigin="anonymous"></script>
 </body>
 </html>

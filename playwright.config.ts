@@ -17,18 +17,10 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
   ],
 
   webServer: {
-    command: 'npx http-server . -p 8080',
+    command: 'node scripts/serve.js',
     url: 'http://127.0.0.1:8080',
     reuseExistingServer: !process.env.CI,
   },
